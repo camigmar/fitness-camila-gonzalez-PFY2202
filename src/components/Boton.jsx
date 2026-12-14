@@ -1,15 +1,15 @@
 import { Link } from 'react-router'
 
-// Clases que comparten todos los botones (forma de píldora)
+// Clases que comparten todos los botones (forma de píldora y foco lima)
 const clasesBase =
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full [font-family:inherit] no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--negro)] disabled:cursor-not-allowed'
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full [font-family:inherit] no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acento)] disabled:cursor-not-allowed'
 
 // Colores de cada variante (incluye el estilo de deshabilitado)
 const clasesVariante = {
   primario:
-    'border-0 bg-[var(--negro)] text-[var(--blanco)] hover:bg-[var(--negro-hover)] disabled:bg-[#e3e7ea] disabled:text-[var(--texto-suave)] disabled:hover:bg-[#e3e7ea]',
+    'border-0 bg-[var(--acento)] text-[var(--texto-sobre-acento)] hover:bg-[var(--acento-hover)] disabled:bg-[var(--superficie-2)] disabled:text-[var(--texto-suave)] disabled:hover:bg-[var(--superficie-2)]',
   contorno:
-    'border border-solid border-[var(--negro)] bg-transparent text-[var(--negro)] hover:bg-[var(--negro)] hover:text-[var(--blanco)] disabled:border-[#ccc] disabled:text-[#999] disabled:hover:bg-transparent disabled:hover:text-[#999]',
+    'border border-solid border-[var(--texto-suave)] bg-transparent text-[var(--texto)] hover:border-[var(--acento)] hover:text-[var(--acento)] disabled:border-[var(--borde)] disabled:text-[var(--texto-suave)] disabled:hover:border-[var(--borde)] disabled:hover:text-[var(--texto-suave)]',
 }
 
 // Tamaño del botón

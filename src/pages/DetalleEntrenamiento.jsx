@@ -53,8 +53,8 @@ function DetalleEntrenamiento() {
 
   return (
     <>
-      {/* Encabezado celeste con los datos del entrenamiento (REST) */}
-      <div className="rounded-b-[var(--radio-grande)] bg-[var(--celeste)] pt-4 pb-12 sm:pb-16">
+      {/* Encabezado gris oscuro con los datos del entrenamiento (REST) */}
+      <div className="rounded-b-[var(--radio-grande)] bg-[var(--superficie)] pt-4 pb-12 sm:pb-16">
         <Contenedor>
           <Boton to="/entrenamientos" variante="contorno" tamano="chico">
             <span aria-hidden="true">←</span> Volver a entrenamientos
@@ -74,7 +74,7 @@ function DetalleEntrenamiento() {
 
           {entrenamiento && (
             <div className="mt-8">
-              <Etiqueta variante="blanca">{entrenamiento.categoria}</Etiqueta>
+              <Etiqueta variante="acento">{entrenamiento.categoria}</Etiqueta>
               <h1 className="mt-3 text-[2.4rem] sm:text-[3.2rem]">{entrenamiento.titulo}</h1>
               <p className="mt-2 text-[var(--texto-suave)] sm:text-lg">
                 {entrenamiento.duracion} minutos
@@ -100,17 +100,19 @@ function DetalleEntrenamiento() {
           ) : (
             detalle && (
               <>
-                <p className="mt-2 text-lg font-semibold">
-                  {detalle.caloriasQuemadas} calorías quemadas
+                {/* Calorías en una píldora lima, como un dato destacado */}
+                <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--acento)] px-5 py-2 text-lg font-semibold text-[var(--texto-sobre-acento)]">
+                  <span aria-hidden="true">🔥</span>
+                  <span>{detalle.caloriasQuemadas} calorías quemadas</span>
                 </p>
                 <ul className="mt-6 flex list-none flex-col gap-3 p-0">
                   {detalle.ejercicios.map((ejercicio) => (
                     <li
                       key={ejercicio.id}
-                      className="flex justify-between gap-4 rounded-[var(--radio)] bg-[var(--gris-fondo)] px-5 py-4"
+                      className="flex items-center justify-between gap-4 rounded-[var(--radio)] border border-solid border-[var(--borde)] bg-[var(--superficie)] px-5 py-4"
                     >
                       <span>{ejercicio.nombre}</span>
-                      <span className="text-[var(--texto-suave)]">
+                      <span className="shrink-0 font-semibold text-[var(--acento)]">
                         {ejercicio.repeticiones}{' '}
                         {ejercicio.repeticiones === 1 ? 'repetición' : 'repeticiones'}
                       </span>

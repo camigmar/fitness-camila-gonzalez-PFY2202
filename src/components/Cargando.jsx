@@ -5,7 +5,7 @@ function Cargando({ mensaje = 'Cargando…' }) {
     <div role="status" className="flex flex-col items-center gap-3 py-12 text-[var(--texto-suave)]">
       <span
         aria-hidden="true"
-        className="h-10 w-10 rounded-full border-4 border-solid border-[var(--celeste-medio)] border-t-[var(--negro)] motion-safe:animate-spin"
+        className="h-10 w-10 rounded-full border-4 border-solid border-[var(--superficie-2)] border-t-[var(--acento)] motion-safe:animate-spin"
       />
       <p>{mensaje}</p>
     </div>

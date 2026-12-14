@@ -7,12 +7,12 @@ function Home() {
   return (
     <section
       aria-labelledby="titulo-inicio"
-      className="rounded-b-[var(--radio-grande)] bg-[var(--celeste)] pb-14 sm:pb-20"
+      className="rounded-b-[var(--radio-grande)] bg-[var(--superficie)] pb-14 sm:pb-20"
     >
       <Contenedor className="pt-2 md:pt-8">
         <Antetitulo>Es hora de moverse</Antetitulo>
         <h1 id="titulo-inicio" className="mt-3 text-[2.4rem] sm:text-[3.4rem]">
-          Entrena a tu ritmo
+          Entrena <span className="text-[var(--acento)]">a tu ritmo</span>
         </h1>
         <p className="mt-4 max-w-lg text-[var(--texto-suave)] sm:text-lg">
           Elige un entrenamiento de cardio, fuerza o flexibilidad y revisa sus ejercicios.

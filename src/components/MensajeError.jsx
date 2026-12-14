@@ -7,13 +7,13 @@ function MensajeError({ titulo = 'Algo salió mal', mensaje, onReintentar, child
   return (
     <div
       role="alert"
-      className="mx-auto my-8 max-w-lg rounded-[var(--radio)] bg-[var(--rojo-suave)] p-6 text-center"
+      className="mx-auto my-8 max-w-lg rounded-[var(--radio)] border border-solid border-[var(--rojo-borde)] bg-[var(--rojo-fondo)] p-6 text-center"
     >
       <p aria-hidden="true" className="text-3xl">
         ⚠️
       </p>
       <p className="mt-2 font-semibold text-[var(--rojo)]">{titulo}</p>
-      {mensaje && <p className="mt-1">{mensaje}</p>}
+      {mensaje && <p className="mt-1 text-[var(--texto)]">{mensaje}</p>}
       {(onReintentar || children) && (
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           {onReintentar && <Boton onClick={onReintentar}>Reintentar</Boton>}

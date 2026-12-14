@@ -3,26 +3,26 @@
 
 /* Todo va en la capa base para que las clases de Tailwind le ganen */
 @layer base {
-  /* Colores y medidas del sitio (estilo agencia de viajes: celeste, blanco y negro) */
+  /* Colores y medidas del sitio (tema oscuro con acento verde lima) */
   :root {
-    --celeste: #d4f7fb;
-    --celeste-medio: #a9ebf3;
-    --negro: #111418;
-    --negro-hover: #2c3239;
-    --blanco: #ffffff;
-    --gris-fondo: #f3f6f7;
-    --borde: #d5dde1;
-    --texto: #1b1f23;
-    --texto-suave: #55606a;
-    --verde: #1d6b3a;
-    --verde-suave: #e2f5e8;
-    --ambar: #7a4f00;
-    --ambar-suave: #fff1cf;
-    --rojo: #b3261e;
-    --rojo-suave: #fde3df;
-    --radio: 24px;
+    color-scheme: dark;
+    --fondo: #0e0f11;
+    --superficie: #1a1c1f;
+    --superficie-2: #25282c;
+    --borde: #3a3e44;
+    --texto: #f2f3f5;
+    --texto-suave: #a9afb7;
+    --acento: #d4f34a;
+    --acento-hover: #e2ff6e;
+    --acento-tenue: #2b3216;
+    /* Texto oscuro para leer bien sobre el lima */
+    --texto-sobre-acento: #0e0f11;
+    --rojo: #ff8f85;
+    --rojo-fondo: #2c1618;
+    --rojo-borde: #6b2a27;
+    --radio: 28px;
     --radio-grande: 40px;
-    --sombra: 0 10px 30px rgba(17, 20, 24, 0.07);
+    --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
     --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   }
 
@@ -33,7 +33,7 @@
   body {
     margin: 0;
     font-family: var(--fuente);
-    background: var(--blanco);
+    background: var(--fondo);
     color: var(--texto);
     line-height: 1.5;
   }
