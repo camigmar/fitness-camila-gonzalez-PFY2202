@@ -68,7 +68,10 @@ export const handlers = [
     const { id } = variables
     const detalle = detallesPorEntrenamiento[id]
     if (!detalle) {
-      return HttpResponse.json({ errors: [{ message: 'Entrenamiento no encontrado' }] })
+      // El código NOT_FOUND le dice a la app que no existe
+      return HttpResponse.json({
+        errors: [{ message: 'Entrenamiento no encontrado', extensions: { code: 'NOT_FOUND' } }],
+      })
     }
     return HttpResponse.json({
       data: {

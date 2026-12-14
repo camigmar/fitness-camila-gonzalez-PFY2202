@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx'
 import Destinos from './pages/Destinos.jsx'
 import DetalleDestino from './pages/DetalleDestino.jsx'
 import Entrenamientos from './pages/Entrenamientos.jsx'
+import DetalleEntrenamiento from './pages/DetalleEntrenamiento.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Layout from './layouts/Layout.jsx'
 
@@ -15,6 +16,7 @@ function App() {
         <Route path="/destinos" element={<Destinos />} />
         <Route path="/destinos/:id" element={<DetalleDestino />} />
         <Route path="/entrenamientos" element={<Entrenamientos />} />
+        <Route path="/entrenamientos/:id" element={<DetalleEntrenamiento />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
