@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router'
 import Home from './pages/Home.jsx'
 import Destinos from './pages/Destinos.jsx'
 import DetalleDestino from './pages/DetalleDestino.jsx'
+import Entrenamientos from './pages/Entrenamientos.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Layout from './layouts/Layout.jsx'
 
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/destinos" element={<Destinos />} />
         <Route path="/destinos/:id" element={<DetalleDestino />} />
+        <Route path="/entrenamientos" element={<Entrenamientos />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
