@@ -63,8 +63,8 @@ describe('Flujos principales', () => {
   })
 
   it('si la lista falla con error 500 permite reintentar', () => {
-    // El inicio no pide la lista, así se alcanza a cambiar la respuesta
-    cy.visit('')
+    // Se entra por una página que no pide la lista, así se alcanza a cambiar la respuesta
+    cy.visit('no-existe')
     hacerFallarLista((HttpResponse) => new HttpResponse(null, { status: 500 }))
 
     cy.contains('nav a', 'Entrenamientos').click()
@@ -82,7 +82,7 @@ describe('Flujos principales', () => {
   })
 
   it('si se cae la red permite reintentar', () => {
-    cy.visit('')
+    cy.visit('no-existe')
     hacerFallarLista((HttpResponse) => HttpResponse.error())
 
     cy.contains('nav a', 'Entrenamientos').click()
