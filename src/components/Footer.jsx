@@ -7,11 +7,11 @@ function Footer() {
       <Contenedor className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-lg font-bold text-[var(--blanco)]">
-            <span aria-hidden="true">✈️ </span>Viajes Cami
+            <span aria-hidden="true">💪 </span>Fit Cami
           </p>
-          <p className="text-sm">Vuelos, hoteles y destinos para tu próximo viaje.</p>
+          <p className="text-sm">Entrenamientos de cardio, fuerza y flexibilidad.</p>
         </div>
-        <p className="text-xs">© 2026 Viajes Cami · Sitio de ejemplo con datos simulados</p>
+        <p className="text-xs">© 2026 Fit Cami · Sitio de ejemplo con datos simulados</p>
       </Contenedor>
     </footer>
   )

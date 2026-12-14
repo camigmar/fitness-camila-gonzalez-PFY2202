@@ -2,47 +2,48 @@ import { screen } from '@testing-library/react'
 import { renderApp } from './test/renderApp.jsx'
 
 describe('Rutas de la app', () => {
-  test('el menú lleva de Inicio a Destinos', async () => {
+  test('el inicio muestra el título y lleva a los entrenamientos', async () => {
     const usuario = renderApp('/')
-    expect(screen.getByRole('heading', { level: 1, name: /haz que pase: viaja/ })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrena a tu ritmo' })).toBeInTheDocument()
 
-    await usuario.click(screen.getByRole('link', { name: 'Destinos' }))
+    await usuario.click(screen.getByRole('link', { name: 'Ver entrenamientos' }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Destinos' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Destinos' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrenamientos' })).toBeInTheDocument()
   })
 
-  test('una ruta que no existe muestra NotFound y permite volver al inicio', async () => {
+  test('el menú lleva a Entrenamientos y de vuelta al Inicio', async () => {
+    const usuario = renderApp('/')
+    const enlace = screen.getByRole('link', { name: 'Entrenamientos' })
+
+    await usuario.click(enlace)
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrenamientos' })).toBeInTheDocument()
+    expect(enlace).toHaveAttribute('aria-current', 'page')
+
+    await usuario.click(screen.getByRole('link', { name: 'Inicio' }))
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrena a tu ritmo' })).toBeInTheDocument()
+  })
+
+  test('el nombre del sitio lleva al inicio', async () => {
+    const usuario = renderApp('/entrenamientos')
+
+    await usuario.click(screen.getByRole('link', { name: 'Fit Cami' }))
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrena a tu ritmo' })).toBeInTheDocument()
+  })
+
+  test('una ruta que no existe muestra NotFound y lleva a los entrenamientos', async () => {
     const usuario = renderApp('/no-existe')
     expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
 
-    await usuario.click(screen.getByRole('link', { name: 'Volver al inicio' }))
+    await usuario.click(screen.getByRole('link', { name: 'Ver entrenamientos' }))
 
-    expect(screen.getByRole('heading', { level: 1, name: /haz que pase: viaja/ })).toBeInTheDocument()
-  })
-})
-
-describe('Flujo de búsqueda', () => {
-  test('busca desde Home y entra al detalle del destino', async () => {
-    const usuario = renderApp('/')
-
-    await usuario.type(screen.getByLabelText('Destino'), 'Perú')
-    await usuario.click(screen.getByRole('button', { name: 'Buscar' }))
-
-    // Destinos recibe el texto y ya muestra la lista filtrada
-    expect(await screen.findByText('1 de 6 destinos')).toBeInTheDocument()
-    expect(screen.getByLabelText('Buscar por nombre o país')).toHaveValue('Perú')
-
-    await usuario.click(screen.getByRole('link', { name: 'Ver vuelos y hoteles de Cusco' }))
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Cusco' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Entrenamientos' })).toBeInTheDocument()
   })
 
-  test('si se busca sin texto muestra todos los destinos', async () => {
-    const usuario = renderApp('/')
-
-    await usuario.click(screen.getByRole('button', { name: 'Buscar' }))
-
-    expect(await screen.findByText('6 destinos')).toBeInTheDocument()
+  test('las rutas de destinos ya no existen', () => {
+    renderApp('/destinos')
+    expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
   })
 })

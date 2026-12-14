@@ -21,8 +21,8 @@ function MenuSuperior() {
           to="/"
           className="flex items-center gap-2 text-xl font-bold text-[var(--texto)] no-underline"
         >
-          <span aria-hidden="true">✈️</span>
-          Viajes Cami
+          <span aria-hidden="true">💪</span>
+          Fit Cami
         </Link>
         <ul className="m-0 flex list-none flex-wrap gap-1 p-0">
           <li>
@@ -32,8 +32,8 @@ function MenuSuperior() {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/destinos" className={clasesEnlace}>
-              Destinos
+            <NavLink to="/entrenamientos" className={clasesEnlace}>
+              Entrenamientos
             </NavLink>
           </li>
         </ul>

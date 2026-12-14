@@ -7,10 +7,10 @@ function NotFound() {
     <EncabezadoPagina
       antetitulo="Error 404"
       titulo="Página no encontrada"
-      descripcion="Parece que este destino no está en nuestro mapa. Revisa la dirección o vuelve al inicio."
+      descripcion="Esta página no existe. Revisa la dirección o vuelve a los entrenamientos."
     >
-      <Boton to="/" className="mt-8">
-        Volver al inicio
+      <Boton to="/entrenamientos" className="mt-8">
+        Ver entrenamientos
       </Boton>
     </EncabezadoPagina>
   )
