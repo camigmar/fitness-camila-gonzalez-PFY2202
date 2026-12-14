@@ -14,11 +14,17 @@ const rutaBase = import.meta.env.BASE_URL.replace(/\/$/, '')
 // porque GitHub Pages no tiene backend
 async function enableMocking() {
   const { worker } = await import('./mocks/browser.js')
-  return worker.start({
+  await worker.start({
     serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
     // Lo que no tenga handler (imágenes, scripts...) pasa normal
     onUnhandledRequest: 'bypass',
   })
+
+  // Solo dentro de Cypress: deja MSW en la ventana para cambiar respuestas en las pruebas
+  if (window.Cypress) {
+    const { http, HttpResponse } = await import('msw')
+    window.msw = { worker, http, HttpResponse }
+  }
 }
 
 // Se renderiza recién cuando MSW está listo, así ninguna petición se escapa

@@ -1,6 +1,25 @@
 // Flujos principales, como los haría un usuario
 // Los datos los entrega MSW, igual que en la app
 // Las visitas no empiezan con "/" para que se mantenga la ruta base
+
+// MSW está en window.msw solo cuando la app corre en Cypress
+// Hace que la lista falle con la respuesta que se le pasa
+// No se usa { once: true } porque en desarrollo StrictMode pide la lista dos veces
+function hacerFallarLista(crearRespuesta) {
+  cy.window()
+    .its('msw')
+    .then(({ worker, http, HttpResponse }) => {
+      worker.use(http.get('*/api/entrenamientos', () => crearRespuesta(HttpResponse)))
+    })
+}
+
+// Vuelve a las respuestas normales de MSW
+function arreglarLista() {
+  cy.window()
+    .its('msw')
+    .then(({ worker }) => worker.resetHandlers())
+}
+
 describe('Flujos principales', () => {
   it('va de la lista al detalle de un entrenamiento', () => {
     cy.visit('entrenamientos')
@@ -41,5 +60,42 @@ describe('Flujos principales', () => {
 
     cy.contains('h1', 'Entrenamientos').should('be.visible')
     cy.get('article').should('have.length', 6)
+  })
+
+  it('si la lista falla con error 500 permite reintentar', () => {
+    // El inicio no pide la lista, así se alcanza a cambiar la respuesta
+    cy.visit('')
+    hacerFallarLista((HttpResponse) => new HttpResponse(null, { status: 500 }))
+
+    cy.contains('nav a', 'Entrenamientos').click()
+    cy.get('[role="alert"]').should(
+      'contain',
+      'No se pudieron cargar los entrenamientos (error 500).',
+    )
+
+    // El servidor se recupera antes de reintentar
+    arreglarLista()
+    cy.contains('button', 'Reintentar').click()
+
+    cy.get('article').should('have.length', 6)
+    cy.get('[role="alert"]').should('not.exist')
+  })
+
+  it('si se cae la red permite reintentar', () => {
+    cy.visit('')
+    hacerFallarLista((HttpResponse) => HttpResponse.error())
+
+    cy.contains('nav a', 'Entrenamientos').click()
+    cy.get('[role="alert"]').should(
+      'contain',
+      'No pudimos conectarnos con el servidor. Revisa tu conexión.',
+    )
+
+    // El servidor se recupera antes de reintentar
+    arreglarLista()
+    cy.contains('button', 'Reintentar').click()
+
+    cy.get('article').should('have.length', 6)
+    cy.get('[role="alert"]').should('not.exist')
   })
 })
