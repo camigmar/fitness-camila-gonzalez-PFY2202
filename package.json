@@ -14,7 +14,7 @@
     "test:coverage": "jest --coverage",
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
-    "e2e": "start-server-and-test dev http-get://localhost:5173/viajes-camila-gonzalez-PFY2202/ cypress:run"
+    "e2e": "start-server-and-test dev http-get://localhost:5173/fitness-camila-gonzalez-PFY2202/ cypress:run"
   },
   "dependencies": {
     "@apollo/client": "^3.14.1",

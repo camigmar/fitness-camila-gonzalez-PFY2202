@@ -7,5 +7,5 @@ export default defineConfig({
   // plugin de tailwind para vite
   plugins: [react(), tailwindcss()],
   // El sitio se publica en GitHub Pages dentro de esta carpeta
-  base: '/viajes-camila-gonzalez-PFY2202/',
+  base: '/fitness-camila-gonzalez-PFY2202/',
 })

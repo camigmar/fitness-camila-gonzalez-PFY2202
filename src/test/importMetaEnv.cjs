@@ -1,7 +1,7 @@
 // Plugin de Babel solo para las pruebas (Vite no lo usa)
 // Jest no conoce import.meta.env, así que se cambia por este objeto
 // La ruta base es la misma de vite.config.js
-const env = { BASE_URL: '/viajes-camila-gonzalez-PFY2202/' }
+const env = { BASE_URL: '/fitness-camila-gonzalez-PFY2202/' }
 
 module.exports = function importMetaEnv({ types }) {
   return {

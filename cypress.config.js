@@ -3,7 +3,7 @@ import { defineConfig } from 'cypress'
 export default defineConfig({
   e2e: {
     // Dirección de la app con npm run dev
-    baseUrl: 'http://localhost:5173/viajes-camila-gonzalez-PFY2202/',
+    baseUrl: 'http://localhost:5173/fitness-camila-gonzalez-PFY2202/',
     specPattern: 'cypress/e2e/**/*.cy.js',
     // No hay comandos propios, así que no se usa archivo de soporte
     supportFile: false,
