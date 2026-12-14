@@ -124,4 +124,31 @@ describe('Ejercicios y calorías (GraphQL)', () => {
     )
     expect(screen.queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument()
   })
+
+  test('si el reintento de GraphQL vuelve a fallar, sigue mostrando el error', async () => {
+    // Falla todas las veces
+    server.use(
+      api.query('GetDetalleEntrenamiento', () =>
+        HttpResponse.json({ errors: [{ message: 'Internal error' }] }),
+      ),
+    )
+    const usuario = renderApp('/entrenamientos/2')
+    await screen.findByRole('alert')
+
+    await usuario.click(screen.getByRole('button', { name: 'Reintentar' }))
+
+    // Vuelve a cargar y después aparece el mismo error, sin romper la página
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'No pudimos cargar los ejercicios de este entrenamiento. Intenta de nuevo.',
+    )
+    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument()
+  })
+
+  test('usa "repetición" en singular cuando es 1', async () => {
+    // El entrenamiento 1 tiene dos ejercicios de 1 repetición
+    renderApp('/entrenamientos/1')
+
+    expect(await screen.findAllByText('1 repetición')).toHaveLength(2)
+    expect(screen.getByText('20 repeticiones')).toBeInTheDocument()
+  })
 })

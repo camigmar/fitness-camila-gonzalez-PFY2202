@@ -26,4 +26,13 @@ export default {
     '!src/test/**',
     '!src/**/*.test.{js,jsx}',
   ],
+  // Cobertura mínima: si baja de 90% las pruebas fallan
+  coverageThreshold: {
+    global: {
+      statements: 90,
+      branches: 90,
+      functions: 90,
+      lines: 90,
+    },
+  },
 }
