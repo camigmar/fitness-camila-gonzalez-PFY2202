@@ -1,5 +1,15 @@
 import { http, graphql, HttpResponse, delay } from 'msw'
-import { destinos, vuelosPorDestino, hotelesPorDestino } from './data.js'
+import { urlGraphql } from '../api/apolloClient.js'
+import {
+  destinos,
+  vuelosPorDestino,
+  hotelesPorDestino,
+  entrenamientos,
+  detallesPorEntrenamiento,
+} from './data.js'
+
+// GraphQL solo en la misma dirección que usa Apollo
+const api = graphql.link(urlGraphql)
 
 // Respuestas del backend simulado (REST y GraphQL)
 // Todas esperan 700 ms para que se note el estado de carga
@@ -21,7 +31,7 @@ export const handlers = [
   }),
 
   // GraphQL: vuelos y hoteles de un destino
-  graphql.query('GetOpcionesViaje', async ({ variables }) => {
+  api.query('GetOpcionesViaje', async ({ variables }) => {
     await delay(700)
     const { destinoId } = variables
     if (!destinos.some((d) => d.id === destinoId)) {
@@ -32,6 +42,42 @@ export const handlers = [
       data: {
         vuelos: vuelosPorDestino[destinoId].map((v) => ({ __typename: 'Vuelo', ...v })),
         hoteles: hotelesPorDestino[destinoId].map((h) => ({ __typename: 'Hotel', ...h })),
+      },
+    })
+  }),
+
+  // REST: lista de entrenamientos
+  http.get('*/api/entrenamientos', async () => {
+    await delay(700)
+    return HttpResponse.json(entrenamientos)
+  }),
+
+  // REST: un entrenamiento, o 404 si no existe
+  http.get('*/api/entrenamientos/:id', async ({ params }) => {
+    await delay(700)
+    const entrenamiento = entrenamientos.find((e) => e.id === params.id)
+    if (!entrenamiento) {
+      return HttpResponse.json({ mensaje: 'Entrenamiento no encontrado' }, { status: 404 })
+    }
+    return HttpResponse.json(entrenamiento)
+  }),
+
+  // GraphQL: ejercicios y calorías de un entrenamiento
+  api.query('GetDetalleEntrenamiento', async ({ variables }) => {
+    await delay(700)
+    const { id } = variables
+    const detalle = detallesPorEntrenamiento[id]
+    if (!detalle) {
+      return HttpResponse.json({ errors: [{ message: 'Entrenamiento no encontrado' }] })
+    }
+    return HttpResponse.json({
+      data: {
+        detalleEntrenamiento: {
+          __typename: 'DetalleEntrenamiento',
+          id,
+          caloriasQuemadas: detalle.caloriasQuemadas,
+          ejercicios: detalle.ejercicios.map((e) => ({ __typename: 'Ejercicio', ...e })),
+        },
       },
     })
   }),
