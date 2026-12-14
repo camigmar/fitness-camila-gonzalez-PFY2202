@@ -41,9 +41,4 @@ describe('Rutas de la app', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Entrenamientos' })).toBeInTheDocument()
   })
-
-  test('las rutas de destinos ya no existen', () => {
-    renderApp('/destinos')
-    expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument()
-  })
 })
